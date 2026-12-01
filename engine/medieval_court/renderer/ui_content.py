@@ -4,6 +4,8 @@ from imgui_bundle import imgui
 
 from medieval_court.renderer.ui_theme import MedievalTheme
 
+roles = ("peasant", "courtier", "advisor", "king")
+
 
 class GameUI:
 
@@ -485,10 +487,11 @@ class GameUI:
             self.new_name
         )
 
-        _, self.new_role = imgui.input_text(
+        self.new_role = self.role_combo(
             "Rôle initial",
             self.new_role
         )
+        
 
         _, self.new_ambition = imgui.slider_int(
             "Ambition initiale",
@@ -615,6 +618,34 @@ class GameUI:
 
         return result
 
+
+
+    # ==================================================
+    # SELECTEUR DE ROLE
+    # ==================================================
+
+    def role_combo(self, label: str, selected_role: str) -> str:
+        """Render a role selector and return the selected role."""
+        result = selected_role
+
+        if imgui.begin_combo(label, selected_role):
+
+            for role in roles:
+
+                is_selected = role == selected_role
+
+                clicked, _ = imgui.selectable(role, is_selected)
+
+                if clicked:
+                    result = role
+
+                if is_selected:
+                    imgui.set_item_default_focus()
+
+            imgui.end_combo()
+
+        return result
+
     # ==================================================
     # PLOTS
     # ==================================================
@@ -623,7 +654,7 @@ class GameUI:
         """Render plot creation controls and the plot registry."""
         imgui.text_colored(
             self.gold(),
-            "I. NOUVEAU Plot"
+            "I. NOUVEAU PLOT"
         )
 
         imgui.spacing()
