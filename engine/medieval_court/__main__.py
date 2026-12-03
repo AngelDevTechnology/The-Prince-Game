@@ -58,17 +58,25 @@ class Game:
     # INITIALIZATION
     # ========================================================
 
+    window         : Window
+    database       : Database
+    camera         : Camera
+    renderer       : Renderer
+    imgui_manager  : ImGuiManager
+    shader         : Shader
+    mesh           : Mesh
+
     def __init__(self) -> None:
         """Initialize resources in an order that guarantees a GL context."""
 
         # Initialize references first so partial initialization can be cleaned.
-        self.window = None
-        self.database = None
-        self.camera = None
-        self.renderer = None
-        self.imgui_manager = None
-        self.shader = None
-        self.mesh = None
+        self.window = None          # type: ignore
+        self.database = None        # type: ignore
+        self.camera = None          # type: ignore
+        self.renderer = None        # type: ignore
+        self.imgui_manager = None   # type: ignore
+        self.shader = None          # type: ignore
+        self.mesh = None            # type: ignore
 
         self.projection = None
         self.start_time = 0.0
@@ -151,7 +159,8 @@ class Game:
 
     def _configure_shader(self) -> None:
         """Configure shader uniforms and lighting properties."""
-
+        
+        assert self.shader is not None
         self.shader.use()
 
         self.shader.set_vec3(
@@ -193,6 +202,7 @@ class Game:
     def update(self) -> None:
         """Update the game state and process window events."""
 
+        assert self.window is not None
         self.window.update()
 
     def _get_model_matrix(self) -> Mat4:
@@ -220,31 +230,19 @@ class Game:
     def render(self) -> None:
         """Render the 3D scene and the user interface."""
 
-        self.window.make_context_current()
+        self.window.make_context_current() # type: ignore
 
-        self.renderer.clear()
+        self.renderer.clear() # type: ignore
 
-        self.shader.use()
+        self.shader.use() # type: ignore
 
-        self.shader.set_mat4(
-            "model",
-            self._get_model_matrix(),
-        )
+        self.shader.set_mat4("model", self._get_model_matrix()) # type: ignore
 
-        self.shader.set_mat4(
-            "view",
-            self.camera.get_view_matrix(),
-        )
+        self.shader.set_mat4("view", self.camera.get_view_matrix()) # type: ignore
 
-        self.shader.set_mat4(
-            "projection",
-            self.projection,
-        )
+        self.shader.set_mat4("projection", self.projection) # type: ignore
 
-        self.renderer.draw(
-            self.shader,
-            self.mesh,
-        )
+        self.renderer.draw(self.shader, self.mesh) # type: ignore
 
         self.imgui_manager.render()
         self.window.swap_buffers()
