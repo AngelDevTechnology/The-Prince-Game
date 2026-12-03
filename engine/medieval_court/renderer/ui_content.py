@@ -440,7 +440,7 @@ class GameUI:
                 self.edit_name
             )
 
-            _, self.edit_role = imgui.input_text(
+            self.edit_role = self.role_combo(
                 "Rôle",
                 self.edit_role
             )
