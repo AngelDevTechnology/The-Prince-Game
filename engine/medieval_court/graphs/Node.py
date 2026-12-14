@@ -22,3 +22,21 @@ class Node:
     def add_neighbors(self, new):
         if new not in self.adj:
             self.adj.append(new)
+    
+    def degree(self):
+        return len(self.adj)
+
+    def remove_neighbors(self, node):
+        if node in self.adj:
+            self.adj.remove(node)
+
+    def __str__(self):
+        return self.name
+
+    def __repr__(self):
+        return self.name
+
+    def __eq__(self, other):
+        if isinstance(other, Node):
+            return self.name == other.name
+        return False

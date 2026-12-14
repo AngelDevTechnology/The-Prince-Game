@@ -16,6 +16,7 @@ class Graph_directed :
     def re_init(self):
         for a in self.nodes:
             a.unmark()
+
     
     def breadth_first_search(self, a):
         l = []
@@ -46,6 +47,8 @@ class Graph_directed :
         self.re_init()
         return resultat
 
+    def __str__(self):
+        return f"Graph_directed with nodes: {self.nodes}" 
         
 """
 # =========================================================================================================================
