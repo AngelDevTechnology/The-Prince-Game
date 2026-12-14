@@ -17,7 +17,7 @@ class Graph_undirected :
         for a in self.nodes:
             a.unmark()
     
-    def parcour_en_largeur(self, a):
+    def breadth_first_search(self, a):
         l = []
         f = []
         f.append(a)
@@ -32,7 +32,7 @@ class Graph_undirected :
         self.re_init()
         return l
     
-    def parcour_en_profondeur(self, a):
+    def depth_first_search(self, a):
         def _dfs(noeud):
             l = []
             noeud.mark()
