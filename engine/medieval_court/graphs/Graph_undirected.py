@@ -1,27 +1,4 @@
-class Node:
-    def __init__(self, name):
-        self.name = name
-        self.adj = []
-        self.flag = False
-    
-    def deg_plus(self):
-        return len(self.adj)
-    
-    def neighbors(self):
-        return self.adj
-    
-    def mark(self):
-        self.flag = True
-    
-    def unmark(self):
-        self.flag = False
-    
-    def is_marked(self):
-        return self.flag
-    
-    def add_neighbors(self, new):
-        if new not in self.adj:
-            self.adj.append(new)
+from .Node import Node
     
 class Graph_undirected :
     def __init__(self):
@@ -52,16 +29,23 @@ class Graph_undirected :
                 if not v.is_marked():
                     v.mark()
                     f.append(v)
+        self.re_init()
         return l
     
     def parcour_en_profondeur(self, a):
-        l = []
-        a.mark()
-        l.append(a.name)
-        for v in a.adj:
-            if v.is_marked() == False:
-                l += self.parcour_en_profondeur(v)
-        return l
+        def _dfs(noeud):
+            l = []
+            noeud.mark()
+            l.append(noeud.name)
+            for v in noeud.adj:
+                if not v.is_marked():
+                    l += _dfs(v)
+            return l
+
+        resultat = _dfs(a)
+        self.re_init()
+        return resultat
+
         
 """
 # =========================================================================================================================
