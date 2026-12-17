@@ -63,7 +63,7 @@ class Graph_directed :
 # =========================================================================================================================
 #def du graph
 
-graph = Graph_undirected()
+graph = Graph_directed()
 a = graph.new_node("A")
 b = graph.new_node("B")
 c = graph.new_node("C")
@@ -86,7 +86,8 @@ graph.add_edge(g, f)
 
 #def du graph
 # ==========================================================================================================================
-print(graph.parcour_en_profondeur(a))
+
+assert graph.depth_first_search(a) == ['A', 'B', 'D', 'E', 'F', 'G', 'H', 'C']
 graph.re_init()
-print(graph.parcour_en_largeur(a))
+assert graph.breadth_first_search(a) == ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
 """

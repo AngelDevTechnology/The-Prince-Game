@@ -50,7 +50,6 @@ class Graph_undirected :
         resultat = _dfs(a)
         self.re_init()
         return resultat
-
 # ==========================================================================================================================
 # CLASS UNDIRECTED GRAPH
 # ==========================================================================================================================
@@ -83,7 +82,7 @@ graph.add_edge(g, f)
 
 #def du graph
 # ==========================================================================================================================
-print(graph.parcour_en_profondeur(a))
+assert graph.depth_first_search(a) == ['A', 'B', 'D', 'C', 'E', 'F', 'G', 'H']
 graph.re_init()
-print(graph.parcour_en_largeur(a))
+assert graph.breadth_first_search(a) == ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
 """
