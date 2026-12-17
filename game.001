@@ -1,0 +1,12 @@
+[Event ""]
+[Site ""]
+[Date "2026.12.17"]
+[Round ""]
+[White "GNU Chess 6.2.9"]
+[Black "eleve"]
+[WhiteELO "0"]
+[BlackELO "0"]
+[Result "*"]
+
+1. Nf3 Nf6 2. Nc3 Nc6 3. e4 e5 4. Bc4 Bb4 * {xboard exit}
+

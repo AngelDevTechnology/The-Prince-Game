@@ -1,0 +1,15 @@
+[Event ""]
+[Site ""]
+[Date "2026.12.17"]
+[Round ""]
+[White "eleve"]
+[Black "GNU Chess 6.2.9"]
+[WhiteELO "0"]
+[BlackELO "0"]
+[Result "0-1"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. Nc3 Bb4 5. O-O O-O 6. a3 Bxc3 7. dxc3 Nxe4 8.
+Qd5 Nf6 9. Qd3 e4 10. Qe3 exf3 11. Qxf3 Ne5 12. Qf5 d6 13. Qf4 c6 14. Bd3 Re8
+15. Qh4 Nxd3 16. cxd3 Re2 17. d4 Be6 18. Ra2 Bxa2 19. Bg5 Rxb2 20. Bxf6 Qxf6
+21. Re1 Qxh4 22. g3 Qh3 23. f4 Qg2# 0-1 {Xboard adjudication: Checkmate}
+
